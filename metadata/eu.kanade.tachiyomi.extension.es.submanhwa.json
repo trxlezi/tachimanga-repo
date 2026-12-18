@@ -3,8 +3,8 @@
   "theme": null,
   "packageName": "eu.kanade.tachiyomi.extension.es.submanhwa",
   "name": "Submanhwa",
-  "versionCode": 106007,
-  "versionName": "1.6.7",
+  "versionCode": 106008,
+  "versionName": "1.6.8",
   "extensionLib": "1.6",
   "contentWarning": 3,
   "sources": [

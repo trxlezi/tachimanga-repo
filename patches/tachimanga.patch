@@ -707,7 +707,7 @@ index cecdffe6..3345df5b 100644
      libVersion = "1.6"
  
 diff --git a/src/es/submanhwa/build.gradle.kts b/src/es/submanhwa/build.gradle.kts
-index e6684757..3c8caec8 100644
+index e6684757..878939d5 100644
 --- a/src/es/submanhwa/build.gradle.kts
 +++ b/src/es/submanhwa/build.gradle.kts
 @@ -6,7 +6,7 @@ plugins {
@@ -715,15 +715,62 @@ index e6684757..3c8caec8 100644
  keiyoushi {
      name = "Submanhwa"
 -    versionCode = 5
-+    versionCode = 7
++    versionCode = 8
      contentWarning = ContentWarning.NSFW
      libVersion = "1.6"
  
+diff --git a/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Filters.kt b/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Filters.kt
+index 8ebf23c6..bf9e22d1 100644
+--- a/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Filters.kt
++++ b/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Filters.kt
+@@ -55,3 +55,24 @@ class GenreFilter(genres: List<Pair<String, String>>) :
+         "genre",
+         listOf("Todos" to "") + genres,
+     )
++
++// /filterList is the only endpoint that actually orders results: it honours sortBy and asc
++// and silently ignores type, status, genre and search, which only /biblioteca applies.
++// The backend accepts exactly these four sort fields; anything else answers 500.
++class OrderFilter :
++    Filter.Sort(
++        "Ordenar por",
++        arrayOf("Populares", "Nombre", "Agregados", "Actualizados"),
++        Selection(0, false),
++    ) {
++    val sortBy get() = when (state?.index) {
++        1 -> "name"
++        2 -> "created_at"
++        3 -> "updated_at"
++        else -> "views"
++    }
++    val ascending get() = state?.ascending == true
++    val isActive get() = state != null
++}
++
++class OrderNote : Filter.Header("El orden solo se aplica sin búsqueda ni otros filtros")
 diff --git a/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt b/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt
-index 64079a94..1b3a2fb8 100644
+index 64079a94..f0fe2b3b 100644
 --- a/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt
 +++ b/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt
-@@ -57,10 +57,12 @@ abstract class Submanhwa : KeiSource() {
+@@ -33,12 +33,14 @@ abstract class Submanhwa : KeiSource() {
+     override fun Headers.Builder.configureHeaders(): Headers.Builder = add("Accept-Language", "es-PE,es;q=0.9,en-US;q=0.8,en;q=0.7")
+ 
+     // /biblioteca?sort=popular has the same order but is behind a Cloudflare challenge
+-    override suspend fun getPopularManga(page: Int): MangasPage {
++    override suspend fun getPopularManga(page: Int): MangasPage = orderedPage(page, "views", ascending = false)
++
++    private suspend fun orderedPage(page: Int, sortBy: String, ascending: Boolean): MangasPage {
+         val url = baseUrl.toHttpUrl().newBuilder().apply {
+             addPathSegment("filterList")
+             addQueryParameter("page", page.toString())
+-            addQueryParameter("sortBy", "views")
+-            addQueryParameter("asc", "false")
++            addQueryParameter("sortBy", sortBy)
++            addQueryParameter("asc", ascending.toString())
+         }.build()
+         val document = client.get(url, Fetch.DOCUMENT).asJsoup()
+ 
+@@ -57,10 +59,12 @@ abstract class Submanhwa : KeiSource() {
      override suspend fun getLatestUpdates(page: Int): MangasPage {
          val document = client.get(baseUrl, Fetch.DOCUMENT).asJsoup()
  
@@ -739,6 +786,30 @@ index 64079a94..1b3a2fb8 100644
                  thumbnail_url = element.selectFirst("img")!!.absUrl("src")
              }
          }
+@@ -82,6 +86,14 @@ abstract class Submanhwa : KeiSource() {
+         query: String,
+         filters: FilterList,
+     ): MangasPage {
++        val order = filters.filterIsInstance<OrderFilter>().firstOrNull()
++        val narrowed = filters.filterIsInstance<UriPartFilter>().any { it.selected.isNotEmpty() }
++        // /filterList orders but ignores search, type, status and genre; /biblioteca applies
++        // those but cannot order. Send the request to whichever one can honour it.
++        if (order != null && order.isActive && query.isEmpty() && !narrowed) {
++            return orderedPage(page, order.sortBy, order.ascending)
++        }
++
+         val url = baseUrl.toHttpUrl().newBuilder().apply {
+             addPathSegment("biblioteca")
+             if (query.isNotEmpty()) addQueryParameter("search", query)
+@@ -193,6 +205,8 @@ abstract class Submanhwa : KeiSource() {
+ 
+         return FilterList(
+             buildList {
++                add(OrderFilter())
++                add(OrderNote())
+                 add(SortFilter())
+                 add(TypeFilter())
+                 add(StatusFilter())
 diff --git a/src/pt/tiamanhwa/build.gradle.kts b/src/pt/tiamanhwa/build.gradle.kts
 index 07dc8210..cb95128b 100644
 --- a/src/pt/tiamanhwa/build.gradle.kts
