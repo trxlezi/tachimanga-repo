@@ -450,18 +450,26 @@ index bbd346ae..2678f92e 100644
      libVersion = "1.6"
      theme = "keyoapp"
 diff --git a/src/en/mistscans/build.gradle.kts b/src/en/mistscans/build.gradle.kts
-index 2f1a489e..85541e97 100644
+index 2f1a489e..4390a5aa 100644
 --- a/src/en/mistscans/build.gradle.kts
 +++ b/src/en/mistscans/build.gradle.kts
-@@ -6,7 +6,7 @@ plugins {
+@@ -6,13 +6,14 @@ plugins {
  
  keiyoushi {
      name = "Mist Scans"
 -    versionCode = 1
-+    versionCode = 2
++    versionCode = 13
      contentWarning = ContentWarning.SAFE
      libVersion = "1.6"
      theme = "keyoapp"
+ 
+     source {
+         lang = "en"
+-        baseUrl = "https://mistscans.com"
++        baseUrl = "https://mistscans.to"
++        versionId = 2
+     }
+ }
 diff --git a/src/en/nyanukafe/build.gradle.kts b/src/en/nyanukafe/build.gradle.kts
 index ac016f2f..516ff6aa 100644
 --- a/src/en/nyanukafe/build.gradle.kts
@@ -698,6 +706,39 @@ index cecdffe6..3345df5b 100644
      contentWarning = ContentWarning.SAFE
      libVersion = "1.6"
  
+diff --git a/src/es/submanhwa/build.gradle.kts b/src/es/submanhwa/build.gradle.kts
+index e6684757..3c8caec8 100644
+--- a/src/es/submanhwa/build.gradle.kts
++++ b/src/es/submanhwa/build.gradle.kts
+@@ -6,7 +6,7 @@ plugins {
+ 
+ keiyoushi {
+     name = "Submanhwa"
+-    versionCode = 5
++    versionCode = 7
+     contentWarning = ContentWarning.NSFW
+     libVersion = "1.6"
+ 
+diff --git a/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt b/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt
+index 64079a94..1b3a2fb8 100644
+--- a/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt
++++ b/src/es/submanhwa/src/eu/kanade/tachiyomi/extension/es/submanhwa/Submanhwa.kt
+@@ -57,10 +57,12 @@ abstract class Submanhwa : KeiSource() {
+     override suspend fun getLatestUpdates(page: Int): MangasPage {
+         val document = client.get(baseUrl, Fetch.DOCUMENT).asJsoup()
+ 
+-        val mangas = document.select("article.up-card").map { element ->
++        // The card is the anchor itself now, not an <article> wrapping one, and the title
++        // moved from an <a> to a <div>. Reading href off a descendant finds nothing here.
++        val mangas = document.select("a.up-card").map { element ->
+             SManga.create().apply {
+-                title = element.selectFirst("a.up-title")!!.text()
+-                setUrlWithoutDomain(element.selectFirst("a")!!.absUrl("href"))
++                title = element.selectFirst(".up-title")!!.text()
++                setUrlWithoutDomain(element.absUrl("href"))
+                 thumbnail_url = element.selectFirst("img")!!.absUrl("src")
+             }
+         }
 diff --git a/src/pt/tiamanhwa/build.gradle.kts b/src/pt/tiamanhwa/build.gradle.kts
 index 07dc8210..cb95128b 100644
 --- a/src/pt/tiamanhwa/build.gradle.kts
