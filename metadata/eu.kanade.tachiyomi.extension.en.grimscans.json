@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.grimscans",
   "name": "Grim Scans",
-  "versionCode": 106025,
-  "versionName": "1.6.25",
+  "versionCode": 106032,
+  "versionName": "1.6.32",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

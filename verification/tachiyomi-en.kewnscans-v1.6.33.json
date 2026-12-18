@@ -1,0 +1,23 @@
+{
+  "apk": "tachiyomi-en.kewnscans-v1.6.33.apk",
+  "sha256": "c5675b8a8d0fe8577de9f8c4dd0030c1955efd71f312ea2ec5f9f616bb15fbbc",
+  "pkg": "eu.kanade.tachiyomi.extension.en.kewnscans",
+  "version": "1.6.33",
+  "androidCode": 106033,
+  "minSdk": 24,
+  "name": "Tachiyomi: Kewn Scans",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 525,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R$mipmap;",
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/kewnscans/KewnScans;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}

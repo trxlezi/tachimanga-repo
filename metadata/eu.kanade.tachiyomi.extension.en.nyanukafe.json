@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.nyanukafe",
   "name": "Nyanu Kafe",
-  "versionCode": 106026,
-  "versionName": "1.6.26",
+  "versionCode": 106034,
+  "versionName": "1.6.34",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

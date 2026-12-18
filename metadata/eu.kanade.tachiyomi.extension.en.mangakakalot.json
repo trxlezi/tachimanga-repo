@@ -3,8 +3,8 @@
   "theme": "mangabox",
   "packageName": "eu.kanade.tachiyomi.extension.en.mangakakalot",
   "name": "Mangakakalot",
-  "versionCode": 106029,
-  "versionName": "1.6.29",
+  "versionCode": 106033,
+  "versionName": "1.6.33",
   "extensionLib": "1.6",
   "contentWarning": 2,
   "sources": [

@@ -1,0 +1,22 @@
+{
+  "apk": "tachiyomi-en.bakkin-v1.6.11.apk",
+  "sha256": "b2267e806e05d4f31731189ba919b5ea6698ac9555e2c2139f3388e02d5f00bc",
+  "pkg": "eu.kanade.tachiyomi.extension.en.bakkin",
+  "version": "1.6.11",
+  "androidCode": 106011,
+  "minSdk": 24,
+  "name": "Tachiyomi: Bakkin",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 491,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/bakkin/Bakkin;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}

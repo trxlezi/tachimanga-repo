@@ -1,0 +1,28 @@
+{
+  "apk": "tachiyomi-en.ritharscans-v1.6.39.apk",
+  "sha256": "bb71ec127b1d8303e892dde69730ede2e541cebe825ad7b9bd7de5ac380fd045",
+  "pkg": "eu.kanade.tachiyomi.extension.en.ritharscans",
+  "version": "1.6.39",
+  "androidCode": 106039,
+  "minSdk": 24,
+  "name": "Tachiyomi: RitharScans",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 530,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R$mipmap;",
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/ritharscans/PageDto$$serializer;",
+    "Leu/kanade/tachiyomi/extension/en/ritharscans/PageDto$Companion;",
+    "Leu/kanade/tachiyomi/extension/en/ritharscans/PageDto;",
+    "Leu/kanade/tachiyomi/extension/en/ritharscans/RitharScans$getLatestUpdates$1;",
+    "Leu/kanade/tachiyomi/extension/en/ritharscans/RitharScans$getPopularManga$1;",
+    "Leu/kanade/tachiyomi/extension/en/ritharscans/RitharScans;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}

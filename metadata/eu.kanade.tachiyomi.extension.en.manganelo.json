@@ -3,8 +3,8 @@
   "theme": "mangabox",
   "packageName": "eu.kanade.tachiyomi.extension.en.manganelo",
   "name": "Manganato",
-  "versionCode": 106026,
-  "versionName": "1.6.26",
+  "versionCode": 106029,
+  "versionName": "1.6.29",
   "extensionLib": "1.6",
   "contentWarning": 2,
   "sources": [

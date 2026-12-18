@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.lunatoons",
   "name": "Luna Toons",
-  "versionCode": 106027,
-  "versionName": "1.6.27",
+  "versionCode": 106035,
+  "versionName": "1.6.35",
   "extensionLib": "1.6",
   "contentWarning": 2,
   "sources": [

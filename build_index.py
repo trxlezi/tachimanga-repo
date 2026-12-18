@@ -130,7 +130,11 @@ def build_index(offline=False):
         built = json.loads((ROOT / 'metadata' / f'{pkg}.json').read_text(encoding='utf-8'))
         if built['packageName'] != pkg or built['versionName'] != meta['version']:
             raise ValueError(f'{pkg}: build metadata does not match APK')
-        if built['versionCode'] != meta['androidCode'] or meta['minSdk'] != 21:
+        # minSdk 24, not 21: at 21 the dexer desugars interface default methods and emits
+        # references to companions like GeneratedSerializer$_CC, which do not exist at
+        # runtime because kotlinx-serialization is provided by the app, not bundled. At 24
+        # those methods are native. java.time still needs desugaring, which stays on.
+        if built['versionCode'] != meta['androidCode'] or meta['minSdk'] != 24:
             raise ValueError(f'{pkg}: invalid version or minSdk')
         sources = []
         if upstream is None:

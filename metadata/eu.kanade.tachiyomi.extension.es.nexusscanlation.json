@@ -3,8 +3,8 @@
   "theme": null,
   "packageName": "eu.kanade.tachiyomi.extension.es.nexusscanlation",
   "name": "NexusScanlation",
-  "versionCode": 106009,
-  "versionName": "1.6.9",
+  "versionCode": 106010,
+  "versionName": "1.6.10",
   "extensionLib": "1.6",
   "contentWarning": 3,
   "sources": [

@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.sirenscans",
   "name": "Siren Scans",
-  "versionCode": 106027,
-  "versionName": "1.6.27",
+  "versionCode": 106036,
+  "versionName": "1.6.36",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

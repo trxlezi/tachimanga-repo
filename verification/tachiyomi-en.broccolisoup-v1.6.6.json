@@ -1,0 +1,25 @@
+{
+  "apk": "tachiyomi-en.broccolisoup-v1.6.6.apk",
+  "sha256": "ba0c5e56ba198e91a2432ed9383a483e4a724f0f6caa3df46c265fb88ab20fa6",
+  "pkg": "eu.kanade.tachiyomi.extension.en.broccolisoup",
+  "version": "1.6.6",
+  "androidCode": 106006,
+  "minSdk": 24,
+  "name": "Tachiyomi: Broccoli Soup",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 477,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R$mipmap;",
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/broccolisoup/BroccoliSoup$fetchMangaUpdate$1;",
+    "Leu/kanade/tachiyomi/extension/en/broccolisoup/BroccoliSoup$getPageList$1;",
+    "Leu/kanade/tachiyomi/extension/en/broccolisoup/BroccoliSoup;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}

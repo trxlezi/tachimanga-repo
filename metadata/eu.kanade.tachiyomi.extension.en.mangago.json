@@ -3,8 +3,8 @@
   "theme": null,
   "packageName": "eu.kanade.tachiyomi.extension.en.mangago",
   "name": "Mangago",
-  "versionCode": 106046,
-  "versionName": "1.6.46",
+  "versionCode": 106047,
+  "versionName": "1.6.47",
   "extensionLib": "1.6",
   "contentWarning": 2,
   "sources": [

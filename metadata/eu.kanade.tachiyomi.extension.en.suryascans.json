@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.suryascans",
   "name": "Genz Toons",
-  "versionCode": 106058,
-  "versionName": "1.6.58",
+  "versionCode": 106066,
+  "versionName": "1.6.66",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

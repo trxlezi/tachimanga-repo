@@ -37,10 +37,10 @@ def dex_inventory(data):
 def verify(apk):
     apk = Path(apk)
     meta, badge = badging(apk)
-    if meta['minSdk'] != 21:
-        raise ValueError(f'{apk.name}: minSdk must be 21')
+    if meta['minSdk'] != 24:
+        raise ValueError(f'{apk.name}: minSdk must be 24')
     signature = subprocess.check_output([android_tool('apksigner'), 'verify', '--verbose',
-                                        '--print-certs', '--min-sdk-version', '21', str(apk)], encoding='utf-8')
+                                        '--print-certs', '--min-sdk-version', '24', str(apk)], encoding='utf-8')
     digest = re.search(r'certificate SHA-256 digest: (\w+)', signature)[1]
     expected = ROOT / 'signing-certificate.sha256'
     if not expected.exists():

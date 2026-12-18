@@ -1,0 +1,23 @@
+{
+  "apk": "tachiyomi-en.timelesstoons-v1.6.34.apk",
+  "sha256": "e43e82587b56054a8bc6e16216e00b2e254fab285a8a7b9a95cef78c1d737c1c",
+  "pkg": "eu.kanade.tachiyomi.extension.en.timelesstoons",
+  "version": "1.6.34",
+  "androidCode": 106034,
+  "minSdk": 24,
+  "name": "Tachiyomi: TimelessToons",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 525,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R$mipmap;",
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/timelesstoons/TimelessToons;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}

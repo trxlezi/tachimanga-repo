@@ -3,8 +3,8 @@
   "theme": "bakkin",
   "packageName": "eu.kanade.tachiyomi.extension.en.bakkin",
   "name": "Bakkin",
-  "versionCode": 106010,
-  "versionName": "1.6.10",
+  "versionCode": 106011,
+  "versionName": "1.6.11",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

@@ -1,0 +1,25 @@
+{
+  "apk": "tachiyomi-en.mangakakalot-v1.6.33.apk",
+  "sha256": "53130dcb4b000a3354282955a62709dbacb6c550092ea8664b2b22d2706ce87b",
+  "pkg": "eu.kanade.tachiyomi.extension.en.mangakakalot",
+  "version": "1.6.33",
+  "androidCode": 106033,
+  "minSdk": 24,
+  "name": "Tachiyomi: Mangakakalot",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 525,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R$mipmap;",
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/mangakakalot/Mangakakalot$configureClient$lambda$0$$inlined$-addInterceptor$1;",
+    "Leu/kanade/tachiyomi/extension/en/mangakakalot/Mangakakalot$configureClient$lambda$0$$inlined$-addInterceptor$2;",
+    "Leu/kanade/tachiyomi/extension/en/mangakakalot/Mangakakalot;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}

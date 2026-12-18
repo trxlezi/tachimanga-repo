@@ -3,8 +3,8 @@
   "theme": null,
   "packageName": "eu.kanade.tachiyomi.extension.es.ikigaimangas",
   "name": "Ikigai Mangas",
-  "versionCode": 106045,
-  "versionName": "1.6.45",
+  "versionCode": 106046,
+  "versionName": "1.6.46",
   "extensionLib": "1.6",
   "contentWarning": 2,
   "sources": [

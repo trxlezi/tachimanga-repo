@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.asmotoon",
   "name": "Asmodeus Scans",
-  "versionCode": 106030,
-  "versionName": "1.6.30",
+  "versionCode": 106039,
+  "versionName": "1.6.39",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

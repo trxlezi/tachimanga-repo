@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.ritharscans",
   "name": "RitharScans",
-  "versionCode": 106031,
-  "versionName": "1.6.31",
+  "versionCode": 106039,
+  "versionName": "1.6.39",
   "extensionLib": "1.6",
   "contentWarning": 1,
   "sources": [

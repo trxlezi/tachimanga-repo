@@ -3,8 +3,8 @@
   "theme": "madara",
   "packageName": "eu.kanade.tachiyomi.extension.pt.tiamanhwa",
   "name": "Tia Manhwa",
-  "versionCode": 106065,
-  "versionName": "1.6.65",
+  "versionCode": 106069,
+  "versionName": "1.6.69",
   "extensionLib": "1.6",
   "contentWarning": 3,
   "sources": [

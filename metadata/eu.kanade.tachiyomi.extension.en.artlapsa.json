@@ -3,8 +3,8 @@
   "theme": "keyoapp",
   "packageName": "eu.kanade.tachiyomi.extension.en.artlapsa",
   "name": "Art Lapsa",
-  "versionCode": 106033,
-  "versionName": "1.6.33",
+  "versionCode": 106041,
+  "versionName": "1.6.41",
   "extensionLib": "1.6",
   "contentWarning": 2,
   "sources": [

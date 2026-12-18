@@ -93,7 +93,7 @@ O `ExtensionPlugin` habilita *core library desugaring*, que reescreve as chamada
 
 Duas armadilhas ligadas a isso:
 
-- **Não suba `android-sdk-min` para 26.** O upstream usa 26, e o patch força **21** de propósito: com minSdk 26 o AGP considera o desugaring desnecessário e para de reescrever, quebrando tudo no iOS.
+- **`android-sdk-min` fica em 24.** É o único ponto que satisfaz os dois lados. Em **26** (valor do upstream) o AGP considera o desugaring desnecessário e para de reescrever `java.time`, quebrando tudo no iOS. Em **21** o dexer precisa desugarizar métodos default de interface e emite chamadas a companheiras como `GeneratedSerializer$_CC`, que não existem em runtime porque o `kotlinx-serialization` é `compileOnly`, fornecido pelo app — o sintoma é `NoClassDefFoundError` ao abrir qualquer mangá. Em 24 os métodos default são nativos e o `java.time` (API 26) continua desugarizado.
 - O lint acusa `NewApi` em `java.time` porque roda por módulo e não enxerga o desugaring, que acontece na geração do dex. A regra `NewApi` é desativada no `ExtensionPlugin` e no `ThemePlugin` — só ela, não o lint inteiro.
 
 `code` é o último componente da versão (`3` para `1.4.3`), não o versionCode Android codificado (`104003`). `versionId` vem da declaração da fonte, e não é incrementado ao corrigir uma extensão.

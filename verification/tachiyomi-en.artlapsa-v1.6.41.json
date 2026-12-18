@@ -1,0 +1,28 @@
+{
+  "apk": "tachiyomi-en.artlapsa-v1.6.41.apk",
+  "sha256": "0b0a49dd86f0e57c1085b3ad67696c3b25194923c801e023c80ea44a62364aac",
+  "pkg": "eu.kanade.tachiyomi.extension.en.artlapsa",
+  "version": "1.6.41",
+  "androidCode": 106041,
+  "minSdk": 24,
+  "name": "Tachiyomi: Art Lapsa",
+  "certificateSha256": "1547db4f735109a218a4b53bfda6625038f988391f9d3c7751cf906ea3919fe1",
+  "classCount": 530,
+  "sourceClasses": [
+    "Leu/kanade/tachiyomi/extension/R$mipmap;",
+    "Leu/kanade/tachiyomi/extension/R;",
+    "Leu/kanade/tachiyomi/extension/en/artlapsa/ArtLapsa$getLatestUpdates$1;",
+    "Leu/kanade/tachiyomi/extension/en/artlapsa/ArtLapsa$getPopularManga$1;",
+    "Leu/kanade/tachiyomi/extension/en/artlapsa/ArtLapsa;",
+    "Leu/kanade/tachiyomi/extension/en/artlapsa/PageDto$$serializer;",
+    "Leu/kanade/tachiyomi/extension/en/artlapsa/PageDto$Companion;",
+    "Leu/kanade/tachiyomi/extension/en/artlapsa/PageDto;"
+  ],
+  "elementsSelectFirstReferences": 0,
+  "entryPoint": "keiyoushi.source.TachimangaEntryPoint",
+  "manifestEntryPoint": "verified",
+  "oldGeneratedClassPresent": false,
+  "dexdump": "passed",
+  "signatureVerification": "passed",
+  "limitation": "Static APK checks; iOS/OpenJ9 and live sites not tested"
+}
